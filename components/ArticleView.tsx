@@ -239,7 +239,7 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="max-w-3xl mx-auto xl:ml-0 w-full"
+        className="max-w-3xl mx-auto px-4 xl:ml-4 w-full "
       >
         <button
           onClick={onBack}

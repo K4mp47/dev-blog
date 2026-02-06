@@ -142,35 +142,35 @@ const Layout: React.FC<LayoutProps> = ({
               <AnimatePresence initial={false}>
                 {!collapsedSections[section.title] && (
                   <motion.ul
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{
-                      height: "auto",
-                      opacity: 1,
-                      transition: {
-                        height: { duration: 0.3, ease: [0.87, 0, 0.13, 1] },
-                        opacity: { duration: 0.25, delay: 0.1 }
+                    initial="collapsed"
+                    animate="open"
+                    exit="collapsed"
+                    variants={{
+                      open: {
+                        height: "auto",
+                        transition: {
+                          height: { duration: 0.25, ease: "easeOut" },
+                          when: "beforeChildren"
+                        }
+                      },
+                      collapsed: {
+                        height: 0,
+                        transition: {
+                          height: { duration: 0.2, ease: "easeIn" },
+                          when: "afterChildren"
+                        }
                       }
-                    }}
-                    exit={{
-                      height: 0,
-                      opacity: 0,
-                      transition: {
-                        height: { duration: 0.3, ease: [0.87, 0, 0.13, 1] },
-                        opacity: { duration: 0.15 }
-                      }
-                    }}
-                    className="space-y-1.5 overflow-hidden"
+                    }} className="space-y-1.5 overflow-hidden"
                   >
-                    {section.items.map((item, index) => (
+                    {section.items.map((item) => (
                       <motion.li
                         key={item.id}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{
-                          delay: index * 0.05,
-                          duration: 0.2
+                        variants={{
+                          open: { opacity: 1, x: 0 },
+                          collapsed: { opacity: 0, x: -10 },
+                          closing: { opacity: 1, x: 0 }
                         }}
+                        transition={{ duration: 0.2 }}
                       >
                         <button
                           onClick={() => onSelect(item.id)}

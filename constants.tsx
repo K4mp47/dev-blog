@@ -13,13 +13,13 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
     title: 'Scroll',
     items: [
       { name: 'Stack Card Scrolling Animation', id: 'stack-card-scroll' },
+      { name: 'iPhone Animation with Spline', id: 'iphone-spline-animation' },
     ]
   },
   {
     title: '3D',
     items: [
       { name: '3D Cube Ascii Animation', id: '3d-cube-ascii' },
-      { name: 'iPhone Animation with Spline', id: 'iphone-spline-animation' },
     ]
   },
   {
@@ -1022,7 +1022,7 @@ export default function Home() {
     description: 'Interactive iPhone animation effect using Spline 3D models within a Next.js application.',
     link: 'https://github.com/k4mp47/iphone-animation',
     date: 'January 18, 2026',
-    category: '3D',
+    category: 'SCROLL',
     image: '/iphone.png',
     difficulty: 'Intermediate',
     duration: 'Medium',

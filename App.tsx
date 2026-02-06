@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import Layout from "@/components/Layout";
-import TutorialCard from "@/components/TutorialCard";
-import ArticleView from "@/components/ArticleView";
-import Gallery from "@/components/Gallery";
+import Layout from "./components/Layout";
+import TutorialCard from "./components/TutorialCard";
+import ArticleView from "./components/ArticleView";
+import Gallery from "./components/Gallery";
 import { MOCK_TUTORIALS } from "./constants";
 import { Tutorial } from "./types";
 import { AnimatePresence, motion } from "framer-motion";
@@ -24,7 +24,7 @@ const App: React.FC = () => {
 
   const handleSelect = (id: string) => {
     setActiveId(id);
-    if (id === "home" || id === "about" || id === "404") {
+    if (id === "home" || id === "about" || id === "404" || id === "gallery") {
       setSelectedTutorial(null);
       return;
     }
@@ -108,7 +108,7 @@ const App: React.FC = () => {
 
     if (!selectedTutorial) {
       return (
-        <div className="pt-12 px-2 md:px-0">
+        <div className="pt-12 px-2 md:px-8">
           <header className="mb-24">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
