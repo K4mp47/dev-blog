@@ -335,11 +335,24 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
 
         <section id="intro" className="mb-12 md:mb-20 scroll-mt-24">
           <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 mb-8 md:mb-16 shadow-lg">
-            <img
-              src={tutorial.image}
-              className="w-full h-full object-cover"
-              alt="Hero"
-            />
+            {tutorial.video ? (
+              <video
+                src={tutorial.video}
+                className="w-full h-full object-cover"
+                aria-label={`${tutorial.title} animation preview`}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+              />
+            ) : (
+              <img
+                src={tutorial.image}
+                className="w-full h-full object-cover"
+                alt="Hero"
+              />
+            )}
           </div>
           <h2 className="text-2xl md:text-[28px] font-bold mb-4 md:mb-6 text-gray-900">
             {tutorial.intro.title || "Introduction"}
@@ -447,11 +460,24 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
                   onClick={() => onSelectTutorial(t.id)}
                 >
                   <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 border border-transparent dark:border-white/5 transition-all group-hover:shadow-xl">
-                    <img
-                      src={t.image}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      alt={t.title}
-                    />
+                    {t.video ? (
+                      <video
+                        src={t.video}
+                        aria-label={t.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <img
+                        src={t.image}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt={t.title}
+                      />
+                    )}
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-2">

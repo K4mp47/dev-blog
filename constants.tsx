@@ -17,6 +17,12 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
     ]
   },
   {
+    title: 'Typography',
+    items: [
+      { name: 'Muse Spark Number Animation', id: 'muse-spark-number-animation' },
+    ]
+  },
+  {
     title: '3D',
     items: [
       { name: '3D Cube Ascii Animation', id: '3d-cube-ascii' },
@@ -32,6 +38,201 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
 ];
 
 export const MOCK_TUTORIALS: Tutorial[] = [
+  {
+    id: 'muse-spark-number-animation',
+    title: 'Muse Spark Number Animation',
+    description: 'Build a reusable wireframe number animation with React, SVG geometry, and the Web Animations API.',
+    link: 'https://github.com/K4mp47/text-animation',
+    date: 'August 7, 2026',
+    category: 'Typography',
+    image: '/image.png',
+    video: '/text-animation.mp4',
+    difficulty: 'Advanced',
+    duration: 'Medium',
+    intro: {
+      title: 'Drawing type in three dimensions',
+      content: 'This component turns any sequence of digits and dots into a timed SVG construction. Each glyph is projected into an axonometric view, its face is drawn with a stroke reveal, and anchor nodes pull forward to create the final wireframe depth.'
+    },
+    setup: {
+      title: 'Creating the project',
+      items: [
+        { type: 'text', content: 'Start with a React and TypeScript project. The animation uses browser-native SVG and Web Animations APIs, so it needs no animation dependency.' },
+        { type: 'command', content: 'npm create vite@latest text-animation -- --template react-ts' },
+        { type: 'command', content: 'cd text-animation && npm install' },
+        { type: 'text', content: 'Add the component and glyph definitions under src/components, then import the accompanying CSS.' }
+      ]
+    },
+    implementation: {
+      title: 'Building the animation',
+      description: 'The component separates font outlines from motion. Glyph definitions provide an SVG path, advance width, and a few structural anchors. The renderer projects those points, reveals each face with stroke-dashoffset, then synchronizes SVG depth lines and pulsing square nodes against the same duration.',
+      principles: [
+        'Project flat glyph geometry through a fixed axonometric matrix.',
+        'Measure every face path at runtime so the stroke reveal fits any digit.',
+        'Drive faces, depth lines, and nodes from one normalized timeline.',
+        'Expose value, color, duration, and loop as reusable component props.'
+      ],
+      files: [
+        {
+          name: 'components/MuseSparkNumber.tsx',
+          language: 'tsx',
+          code: `import { useLayoutEffect, useRef } from 'react'
+import type { CSSProperties } from 'react'
+import { MUSE_SPARK_GLYPHS } from './MuseSparkGlyphs'
+
+const TOTAL_FRAMES = 237
+const FACE_DRAW_START = 88.16 / TOTAL_FRAMES
+const FACE_DRAW_END = 118.11 / TOTAL_FRAMES
+const DEPTH_DRAW_START = 117.79 / TOTAL_FRAMES
+const DEPTH_DRAW_END = 162.01 / TOTAL_FRAMES
+const DEPTH_X = 12
+const DEPTH_Y = 43
+
+const PROJECTION = { a: 1, b: 0.25, c: -0.7, d: 1 }
+const project = ({ x, y }: { x: number; y: number }) => ({
+  x: PROJECTION.a * x + PROJECTION.c * y,
+  y: PROJECTION.b * x + PROJECTION.d * y,
+})
+
+export type MuseSparkNumberProps = {
+  value?: string | number
+  color?: string
+  duration?: number
+  loop?: boolean
+  className?: string
+}
+
+export function MuseSparkNumber({
+  value = '1.2',
+  color = '#8773ff',
+  duration = 3.95,
+  loop = false,
+  className = '',
+}: MuseSparkNumberProps) {
+  const facePathRefs = useRef<Record<string, SVGPathElement | null>>({})
+  const displayValue = String(value)
+  const glyphs = Array.from(displayValue, (character, index) => {
+    const definition = MUSE_SPARK_GLYPHS[character] ?? MUSE_SPARK_GLYPHS['0']
+    const x = Array.from(displayValue.slice(0, index)).reduce(
+      (cursor, previous) => cursor + MUSE_SPARK_GLYPHS[previous].advance,
+      0,
+    )
+    return {
+      paths: definition.path.match(/M\\s.*?(?=\\sM\\s|$)/g) ?? [definition.path],
+      x,
+      anchors: definition.anchors.map(([anchorX, anchorY]) =>
+        project({ x: x + anchorX, y: anchorY }),
+      ),
+    }
+  })
+  const safeDuration = Math.max(0.1, duration)
+
+  useLayoutEffect(() => {
+    const animations = Object.values(facePathRefs.current).flatMap((path) => {
+      if (!path) return []
+      const length = path.getTotalLength()
+      return [path.animate([
+        { strokeDasharray: '2000 2000', strokeDashoffset: '2000', offset: 0 },
+        { strokeDasharray: \`\${length} \${length}\`, strokeDashoffset: \`\${length}\`, offset: FACE_DRAW_START },
+        { strokeDasharray: \`\${length} \${length}\`, strokeDashoffset: '0', offset: FACE_DRAW_END },
+        { strokeDasharray: 'none', strokeDashoffset: '0', offset: 1 },
+      ], {
+        duration: safeDuration * 1000,
+        iterations: loop ? Infinity : 1,
+        easing: 'linear',
+        fill: 'forwards',
+      })]
+    })
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [displayValue, loop, safeDuration])
+
+  const style = { color } as CSSProperties
+  const repeatCount = loop ? 'indefinite' : '1'
+
+  return (
+    <div className={\`muse-spark-number \${className}\`} style={style}>
+      <svg viewBox="-120 -230 900 340" aria-label={displayValue}>
+        <g transform="matrix(1 .25 -.7 1 0 0)">
+          {glyphs.flatMap((glyph, glyphIndex) => glyph.paths.map((path, pathIndex) => (
+            <path
+              className="muse-spark-number__digit-face"
+              d={path}
+              transform={\`translate(\${glyph.x} 0)\`}
+              key={\`face-\${glyphIndex}-\${pathIndex}\`}
+              ref={(element) => { facePathRefs.current[\`\${glyphIndex}-\${pathIndex}\`] = element }}
+            />
+          )))}
+        </g>
+        {glyphs.flatMap((glyph, glyphIndex) => glyph.anchors.map((anchor, anchorIndex) => (
+          <line
+            className="muse-spark-number__depth-line"
+            x1={anchor.x + DEPTH_X}
+            y1={anchor.y + DEPTH_Y}
+            x2={anchor.x + DEPTH_X}
+            y2={anchor.y + DEPTH_Y}
+            key={\`depth-\${glyphIndex}-\${anchorIndex}\`}
+          >
+            <animate attributeName="x2" values={\`\${anchor.x + DEPTH_X};\${anchor.x + DEPTH_X};\${anchor.x};\${anchor.x}\`} keyTimes={\`0;\${DEPTH_DRAW_START};\${DEPTH_DRAW_END};1\`} dur={\`\${safeDuration}s\`} repeatCount={repeatCount} fill="freeze" />
+            <animate attributeName="y2" values={\`\${anchor.y + DEPTH_Y};\${anchor.y + DEPTH_Y};\${anchor.y};\${anchor.y}\`} keyTimes={\`0;\${DEPTH_DRAW_START};\${DEPTH_DRAW_END};1\`} dur={\`\${safeDuration}s\`} repeatCount={repeatCount} fill="freeze" />
+          </line>
+        )))}
+      </svg>
+    </div>
+  )
+}`
+        },
+        {
+          name: 'components/muse-spark-number.css',
+          language: 'css',
+          code: `.muse-spark-number {
+  width: min(88vw, 1200px);
+  color: #8773ff;
+}
+
+.muse-spark-number svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.muse-spark-number__digit-face,
+.muse-spark-number__depth-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.muse-spark-number__digit-face {
+  stroke-dasharray: 2000 2000;
+  stroke-dashoffset: 2000;
+}`
+        },
+        {
+          name: 'App.tsx',
+          language: 'tsx',
+          code: `import { MuseSparkNumber } from './components/MuseSparkNumber'
+import './components/muse-spark-number.css'
+
+export default function App() {
+  return (
+    <main className="stage">
+      <MuseSparkNumber value="1.0.43" duration={3.95} loop />
+    </main>
+  )
+}`
+        }
+      ]
+    },
+    conclusion: {
+      title: 'A reusable SVG timeline',
+      content: 'The finished component keeps the reference composition intact while allowing the number, color, speed, and repeat behavior to change. Because the geometry stays in SVG and the face reveal uses the Web Animations API, it remains sharp at every size without adding an animation library.',
+      author: 'Alberto'
+    },
+    relatedTutorialIds: ['3d-cube-ascii', 'iphone-spline-animation']
+  },
   {
     id: 'liquid-background-animation',
     title: 'Liquid Background Animation',

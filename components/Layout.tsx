@@ -293,51 +293,26 @@ const Layout: React.FC<LayoutProps> = ({
       >
         <div className="max-w-7xl mx-auto w-full px-6 lg:px-16 pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
-            {/* Subscription Section */}
-            <div className="space-y-8 max-w-md">
+            {/* Inspiration Credit */}
+            <div className="space-y-5 max-w-md">
               <h2
                 className={`text-3xl font-bold tracking-tight leading-[1.2] ${isDark ? "text-white" : "text-[#2d3139]"
                   }`}
               >
-                Subscribe to the newsletters to stay in touch with the latest.
+                Thanks to Olivier Larose for the inspiration.
               </h2>
-              <div className="space-y-4">
-                <div
-                  className={`relative flex items-center rounded-2xl border p-1 transition-all focus-within:ring-2 focus-within:ring-indigo-500/20 ${isDark
-                    ? "bg-white/5 border-white/10"
-                    : "bg-[#eff3f8] border-[#e1e6ef]"
-                    }`}
+              <p className={`text-sm leading-relaxed ${isDark ? "text-gray-500" : "text-[#6b7280]"}`}>
+                This collection was inspired by his original{" "}
+                <a
+                  href="https://blog.olivierlarose.com/courses/web-animation-course"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-indigo-500 hover:underline"
                 >
-                  <input
-                    type="email"
-                    placeholder="example@gmail.com"
-                    className={`flex-1 bg-transparent px-5 py-3.5 text-sm font-medium outline-none ${isDark
-                      ? "placeholder-gray-600 text-white"
-                      : "placeholder-[#a1a8b3] text-[#2d3139]"
-                      }`}
-                  />
-                  <div className="pr-1.5">
-                    <div className="w-10 h-10 rounded-full bg-[#34d399]/10 flex items-center justify-center text-[#34d399] cursor-pointer hover:bg-[#34d399]/20 transition-colors">
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={3}
-                      >
-                        <path
-                          d="M5 12h14M12 5l7 7-7 7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <button className="w-full py-4 bg-[#e8edff] dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold text-[11px] uppercase tracking-[0.2em] rounded-2xl hover:bg-[#dee5ff] dark:hover:bg-indigo-500/20 transition-all active:scale-[0.98]">
-                  SUBSCRIBE
-                </button>
-              </div>
+                  Web Animation Course
+                </a>
+                .
+              </p>
             </div>
 
             {/* Navigation Links Column */}

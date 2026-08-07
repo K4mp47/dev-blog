@@ -15,11 +15,24 @@ const TutorialCard: React.FC<TutorialCardProps> = ({ tutorial, onClick }) => {
       whileHover={{ y: -4 }}
     >
       <div className="aspect-[16/9] overflow-hidden rounded-2xl relative">
-        <motion.img
-          src={tutorial.image}
-          alt={tutorial.title}
-          className="w-full h-full object-cover transition-transform duration-700"
-        />
+        {tutorial.video ? (
+          <motion.video
+            src={tutorial.video}
+            aria-label={tutorial.title}
+            className="w-full h-full object-cover transition-transform duration-700"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <motion.img
+            src={tutorial.image}
+            alt={tutorial.title}
+            className="w-full h-full object-cover transition-transform duration-700"
+          />
+        )}
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
       </div>
 
