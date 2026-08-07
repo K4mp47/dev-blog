@@ -13,6 +13,7 @@ export interface Tutorial {
   date: string;
   category: string;
   image: string;
+  video?: string;
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   duration: string;
   

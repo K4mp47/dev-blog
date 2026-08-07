@@ -144,6 +144,7 @@ const App: React.FC = () => {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16"
             >
               {[
+                "muse-spark-number-animation",
                 "3d-cube-ascii",
                 "iphone-spline-animation",
               ].map((tutorial, i) => (
