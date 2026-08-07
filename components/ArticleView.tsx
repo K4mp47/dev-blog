@@ -5,11 +5,11 @@ import { motion } from "framer-motion";
 import { MOCK_TUTORIALS } from "../constants";
 import Prism from "prismjs";
 // Prism languages
-import "https://esm.sh/prismjs@1.29.0/components/prism-javascript";
-import "https://esm.sh/prismjs@1.29.0/components/prism-typescript";
-import "https://esm.sh/prismjs@1.29.0/components/prism-jsx";
-import "https://esm.sh/prismjs@1.29.0/components/prism-tsx";
-import "https://esm.sh/prismjs@1.29.0/components/prism-css";
+import "prismjs/components/prism-javascript";
+import "prismjs/components/prism-typescript";
+import "prismjs/components/prism-jsx";
+import "prismjs/components/prism-tsx";
+import "prismjs/components/prism-css";
 
 interface ArticleViewProps {
   tutorial: Tutorial;
