@@ -144,6 +144,7 @@ const App: React.FC = () => {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16"
             >
               {[
+                "pixelated-clouds-dither-background",
                 "muse-spark-number-animation",
                 "3d-cube-ascii",
                 "iphone-spline-animation",

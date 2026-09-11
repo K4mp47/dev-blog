@@ -33,6 +33,7 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
     items: [
       { name: 'Liquid Background Animation', id: 'liquid-background-animation' },
       { name: 'Liquid Steel Background Animation', id: 'liquid-steel-background-animation' },
+      { name: 'Pixelated Clouds Dither Background', id: 'pixelated-clouds-dither-background' },
     ]
   },
 ];
@@ -1356,5 +1357,395 @@ export default config`
       author: "Alberto"
     },
     relatedTutorialIds: []
+  },
+  {
+    id: 'pixelated-clouds-dither-background',
+    title: 'Pixelated Clouds Dither Background',
+    description: "Recreate Deep-ML's ambient pixelated cloud background using WebGL, Bayer 8×8 matrix dithering, and domain-warped noise.",
+    link: 'https://github.com/K4mp47/cloud_background',
+    date: 'September 11, 2026',
+    category: 'Backgrounds',
+    image: '/cloud-background.png',
+    video: '/cloud-background.mp4',
+    difficulty: 'Intermediate',
+    duration: 'Medium',
+    subtitle: 'Retro Bayer dithering meets modern WebGL domain warping',
+    intro: {
+      title: 'Retro pixel dithering in modern WebGL',
+      content: 'Deep-ML features a distinctive ambient background: stippled, retro-pixelated clouds that churn and drift smoothly across dark and light themes without visual dot shimmer. This tutorial breaks down how to build this as a standalone, zero-dependency React component using WebGL, Bayer ordered matrix dithering, periodic value noise, and synchronized lattice drift.'
+    },
+    setup: {
+      title: 'Project setup',
+      items: [
+        { type: 'text', content: 'Start with a React and TypeScript project (Next.js, Vite, or Remix). For lightweight WebGL rendering, we use ogl.' },
+        { type: 'command', content: 'npm install ogl' },
+        { type: 'text', content: 'Add the PixelatedCloudBackground.tsx component into your components directory. It requires no additional shader files or global providers.' }
+      ]
+    },
+    implementation: {
+      title: 'Building the shader & component',
+      description: 'The effect consists of four key components: a tileable value noise function, a fractal Brownian motion (fBm) generator, dual-phase domain warping for organic churn, and a Bayer 8×8 dithering threshold matrix whose lattice drifts in sync with the noise field.',
+      principles: [
+        'Tileable periodic value noise prevents visible boundary resets during continuous drift.',
+        'Domain warping applies noise displacements on separate phase vectors so the clouds churn internally as they travel.',
+        'A co-drifting Bayer 8×8 matrix snaps to whole pixel cells, preventing stationary dot scintillation and flickering.',
+        'Fixed 1.0 device pixel ratio (dpr) and pixelated image-rendering preserve crisp 1:1 hardware pixel alignment.'
+      ],
+      files: [
+        {
+          name: 'components/PixelatedCloudBackground.tsx',
+          language: 'tsx',
+          code: `"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { Renderer, Program, Mesh, Triangle } from "ogl";
+
+export interface PixelatedCloudBackgroundProps
+  extends React.HTMLAttributes<HTMLDivElement> {
+  /** Speed multiplier for noise drift and domain warping (default: 1) */
+  speed?: number;
+  /** Pause animation drift (default: false) */
+  isPaused?: boolean;
+  /** Cloud density / tone multiplier (default: 1.0) */
+  gain?: number;
+  /** Pixel cell size in pixels (default: 2 for authentic Deep-ML look) */
+  cellSize?: number;
+  /** Whether to apply soft edge dissolve at top & bottom (default: true) */
+  enableFade?: boolean;
+  /** Optional custom RGB ink color override [R, G, B] with values 0.0 - 1.0 */
+  customInk?: [number, number, number] | null;
+  /** Additional CSS class names */
+  className?: string;
+  /** Optional children rendered on top of the background */
+  children?: React.ReactNode;
+}
+
+const VERTEX_SHADER = /* glsl */ \`
+attribute vec2 position;
+attribute vec2 uv;
+varying vec2 vUv;
+
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position, 0.0, 1.0);
+}
+\`;
+
+const FRAGMENT_SHADER = /* glsl */ \`
+precision highp float;
+
+uniform vec2  uResolution;
+uniform vec2  uDrift;
+uniform vec2  uWarpPhase;
+uniform vec3  uInk;
+uniform float uGain;
+uniform float uCell;
+uniform float uEnableFade;
+
+varying vec2 vUv;
+
+float Bayer2(vec2 a) {
+  a = floor(a);
+  return fract(a.x * 0.5 + a.y * a.y * 0.75);
+}
+
+#define Bayer4(a) (Bayer2(0.5 * (a)) * 0.25 + Bayer2(a))
+#define Bayer8(a) (Bayer4(0.5 * (a)) * 0.25 + Bayer2(a))
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+/** Periodic value noise that tiles every "period" cells so drift wraps unseen */
+float noise2(vec2 x, float period) {
+  vec2 i = floor(x);
+  vec2 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  vec2 a = mod(i, period);
+  vec2 b = mod(i + 1.0, period);
+  return mix(
+    mix(hash21(a), hash21(vec2(b.x, a.y)), f.x),
+    mix(hash21(vec2(a.x, b.y)), hash21(b), f.x),
+    f.y
+  );
+}
+
+/** Octaves double and period doubles so every octave stays tileable */
+float fbm(vec2 p) {
+  float amp = 0.5;
+  float s = 0.0;
+  float per = 64.0;
+  for (int i = 0; i < 4; i++) {
+    s += amp * noise2(p, per);
+    p *= 2.0;
+    per *= 2.0;
+    amp *= 0.5;
+  }
+  return s;
+}
+
+void main() {
+  vec2 frag = vUv * uResolution;
+  vec2 q = (frag + uDrift) * 0.004;
+
+  // Domain warp on its own phase for natural churning
+  vec2 warp = vec2(
+    fbm(q + vec2(1.7, 9.2) + uWarpPhase.x),
+    fbm(q + vec2(8.3, 2.8) - uWarpPhase.y)
+  );
+
+  float field = fbm(q + warp * 1.55);
+  field = smoothstep(0.28, 0.80, field);
+
+  // Vertical edge dissolve
+  float vy = frag.y / uResolution.y;
+  float verticalFade = smoothstep(0.0, 0.34, vy) * smoothstep(0.0, 0.34, 1.0 - vy);
+  float fade = mix(1.0, verticalFade, uEnableFade);
+
+  float tone = field * fade * uGain;
+
+  // Lattice travels with the noise field snapped to whole cells
+  vec2 latticeDrift = mod(floor(uDrift / uCell) * uCell, 16.0);
+  float th = Bayer8((frag + latticeDrift) / uCell);
+
+  float v = step(th, tone) * step(0.006, tone);
+
+  gl_FragColor = vec4(uInk, v);
+}
+\`;
+
+const INK_COLORS = {
+  dark: [0.247, 0.247, 0.275] as [number, number, number], // Deep-ML dark ink
+  light: [0.72, 0.72, 0.76] as [number, number, number],   // Deep-ML light ink
+};
+
+const modPositive = (n: number, m: number) => ((n % m) + m) % m;
+
+function getSystemIsDark(): boolean {
+  if (typeof window === "undefined") return true;
+  if (document.documentElement.classList.contains("dark")) return true;
+  if (document.documentElement.classList.contains("light")) return false;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+/**
+ * PixelatedCloudBackground
+ *
+ * Self-contained, single-file reusable component implementing Deep-ML's
+ * exact Bayer 8x8 dithered domain-warped cloud background.
+ */
+export function PixelatedCloudBackground({
+  speed = 1,
+  isPaused = false,
+  gain = 1,
+  cellSize = 2,
+  enableFade = true,
+  customInk = null,
+  className = "",
+  children,
+  ...rest
+}: PixelatedCloudBackgroundProps) {
+  const canvasHostRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [isDark, setIsDark] = useState(true);
+
+  // Dynamic parameters ref to avoid re-initializing the WebGL program
+  const paramsRef = useRef({
+    speed,
+    isPaused,
+    gain,
+    cellSize,
+    enableFade,
+    customInk,
+    isDark,
+  });
+
+  // Track system / class-based dark mode without hard external dependencies
+  useEffect(() => {
+    setMounted(true);
+    setIsDark(getSystemIsDark());
+
+    const updateTheme = () => setIsDark(getSystemIsDark());
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    mql.addEventListener("change", updateTheme);
+
+    return () => {
+      observer.disconnect();
+      mql.removeEventListener("change", updateTheme);
+    };
+  }, []);
+
+  useEffect(() => {
+    paramsRef.current = {
+      speed,
+      isPaused,
+      gain,
+      cellSize,
+      enableFade,
+      customInk,
+      isDark,
+    };
+  }, [speed, isPaused, gain, cellSize, enableFade, customInk, isDark]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const host = canvasHostRef.current;
+    if (!host) return;
+
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({
+        dpr: 1, // Fixed 1.0 DPR for crisp retro pixel dithering
+        alpha: true,
+        antialias: false,
+      });
+    } catch {
+      return;
+    }
+
+    const gl = renderer.gl;
+    gl.clearColor(0, 0, 0, 0);
+    gl.canvas.style.display = "block";
+    gl.canvas.style.imageRendering = "pixelated";
+    host.appendChild(gl.canvas);
+
+    const initialInk = paramsRef.current.customInk
+      ? paramsRef.current.customInk
+      : paramsRef.current.isDark
+      ? INK_COLORS.dark
+      : INK_COLORS.light;
+
+    const program = new Program(gl, {
+      vertex: VERTEX_SHADER,
+      fragment: FRAGMENT_SHADER,
+      transparent: true,
+      uniforms: {
+        uResolution: { value: [1, 1] },
+        uDrift: { value: [0, 0] },
+        uWarpPhase: { value: [0, 0] },
+        uInk: { value: [...initialInk] },
+        uGain: { value: gain },
+        uCell: { value: cellSize },
+        uEnableFade: { value: enableFade ? 1.0 : 0.0 },
+      },
+    });
+
+    const geometry = new Triangle(gl);
+    const mesh = new Mesh(gl, { geometry, program });
+
+    const handleResize = () => {
+      const width = host.offsetWidth || window.innerWidth || 1920;
+      const height = host.offsetHeight || window.innerHeight || 1080;
+      renderer.setSize(width, height);
+      program.uniforms.uResolution.value = [gl.canvas.width, gl.canvas.height];
+    };
+
+    handleResize();
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(host);
+
+    let isRunning = true;
+    let animId = 0;
+    let lastTime = performance.now();
+    let accumulatedTime = 0;
+
+    const animate = (now: number) => {
+      if (!isRunning) return;
+
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const p = paramsRef.current;
+      if (!p.isPaused) {
+        accumulatedTime += dt * p.speed;
+      }
+
+      const t = accumulatedTime;
+      const currentInk = p.customInk
+        ? p.customInk
+        : p.isDark
+        ? INK_COLORS.dark
+        : INK_COLORS.light;
+
+      const uniforms = program.uniforms;
+      uniforms.uDrift.value = [
+        modPositive(-46 * t, 16000),
+        modPositive(19 * t, 16000),
+      ];
+      uniforms.uWarpPhase.value = [
+        modPositive(0.05 * t, 64),
+        modPositive(0.04 * t, 64),
+      ];
+      uniforms.uInk.value = [...currentInk];
+      uniforms.uGain.value = p.gain;
+      uniforms.uCell.value = p.cellSize;
+      uniforms.uEnableFade.value = p.enableFade ? 1.0 : 0.0;
+
+      renderer.render({ scene: mesh });
+      animId = requestAnimationFrame(animate);
+    };
+
+    animId = requestAnimationFrame(animate);
+
+    return () => {
+      isRunning = false;
+      cancelAnimationFrame(animId);
+      resizeObserver.disconnect();
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      if (gl.canvas.parentElement === host) {
+        host.removeChild(gl.canvas);
+      }
+    };
+  }, [mounted]);
+
+  return (
+    <div
+      className={\`relative w-full h-full overflow-hidden \${className}\`}
+      {...rest}
+    >
+      <div
+        ref={canvasHostRef}
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+      />
+      {children && <div className="relative z-10 w-full h-full">{children}</div>}
+    </div>
+  );
+}
+
+export default PixelatedCloudBackground;
+`
+        },
+        {
+          name: 'app/page.tsx',
+          language: 'tsx',
+          code: `import PixelatedCloudBackground from "@/components/pixelated-cloud-background";
+
+export default function Home() {
+  return (
+    <main className="relative w-screen h-screen overflow-hidden bg-black">
+      {/* Single reusable pixelated cloud background component */}
+      <PixelatedCloudBackground className="fixed inset-0 w-full h-full" />
+    </main>
+  );
+}
+`
+        }
+      ]
+    },
+    conclusion: {
+      title: 'Performant, zero-CPU ambient aesthetics',
+      content: 'By locking the dithering lattice drift to whole pixel cells and delegating all math to a single WebGL fragment shader, this component renders at a silky 60 FPS while consuming virtually zero CPU. It automatically responds to dark and light mode changes and works both as a full-bleed canvas and as a container wrapper.',
+      author: 'Alberto'
+    },
+    relatedTutorialIds: ['liquid-background-animation', 'liquid-steel-background-animation']
   }
 ];
