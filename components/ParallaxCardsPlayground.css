@@ -1,0 +1,25 @@
+.parallax-playground { --preview-bg: #fff; --preview-header-bg: #f9fafb; --preview-stage: #f9fafb; --preview-text: #111827; --preview-muted: #6b7280; --preview-border: #e5e7eb; --preview-accent: #4f46e5; border: 1px solid var(--preview-border); border-radius: 16px; overflow: hidden; background: var(--preview-bg); color: var(--preview-text); margin-bottom: 40px; }
+.dark .parallax-playground { --preview-bg: #0a0a0a; --preview-header-bg: #141414; --preview-stage: #111; --preview-text: #f9fafb; --preview-muted: #9ca3af; --preview-border: #ffffff14; --preview-accent: #818cf8; }
+.parallax-playground button, .parallax-playground input { font: inherit; }
+.parallax-playground__settings button, .parallax-playground__usage button { cursor: pointer; color: var(--preview-accent); font-size: 12px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--preview-border); background: transparent; }
+.parallax-playground__settings button:hover, .parallax-playground__usage button:hover { background: #6366f11a; }
+.parallax-playground :focus-visible { outline: 2px solid var(--preview-accent); outline-offset: 4px; }
+.parallax-playground__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--preview-border); background: var(--preview-header-bg); color: var(--preview-muted); }
+.parallax-playground__bar > span { font: 500 11px monospace; }
+.parallax-playground__bar button { display: flex; align-items: center; justify-content: center; color: var(--preview-muted); cursor: pointer; }
+.parallax-playground__bar button:hover { color: var(--preview-text); }
+.parallax-playground__stage { overflow: clip; background: var(--preview-stage); }
+.parallax-playground__hint { color: var(--preview-muted); font-size: 12px; margin: 0; padding: 16px 24px; }
+.parallax-playground__settings, .parallax-playground__usage { border-top: 1px solid var(--preview-border); padding: 24px; }
+.parallax-playground__settings-heading, .parallax-playground__usage > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.parallax-playground__settings-heading h3 { color: var(--preview-text); margin: 0; font-size: 15px; font-weight: 500; }
+.parallax-playground__controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 28px; margin: 24px 0; }
+.parallax-playground__controls label > span { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--preview-muted); margin-bottom: 10px; }
+.parallax-playground output { font: 11px monospace; color: var(--preview-accent); }
+.parallax-playground input[type=range] { width: 100%; accent-color: #6366f1; cursor: pointer; }
+.parallax-playground__title { display: flex; align-items: center; gap: 20px; color: var(--preview-muted); font-size: 12px; }
+.parallax-playground__title input { min-width: 0; flex: 1; background: var(--preview-stage); border: 1px solid var(--preview-border); border-radius: 12px; padding: 10px 12px; color: var(--preview-text); }
+.parallax-playground__usage > div > span { font-size: 13px; color: var(--preview-text); }
+.parallax-playground__usage p { margin: 12px 0; font-size: 12px; color: var(--preview-muted); }
+.parallax-playground__usage pre { font: 11px/1.8 monospace; overflow: auto; max-height: 240px; padding: 16px; border-radius: 12px; background: #0d0d0d; color: #d1d5db; tab-size: 2; }
+@media (max-width: 560px) { .parallax-playground__bar { padding: 12px 16px; } .parallax-playground__settings, .parallax-playground__usage { padding: 20px; } .parallax-playground__controls { grid-template-columns: 1fr; } .parallax-playground__title { align-items: stretch; flex-direction: column; gap: 10px; } }

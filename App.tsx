@@ -3,6 +3,9 @@ import Layout from "./components/Layout";
 import TutorialCard from "./components/TutorialCard";
 import ArticleView from "./components/ArticleView";
 import Gallery from "./components/Gallery";
+import IconWavePlayground from "./components/IconWavePlayground";
+import ParallaxCardsPlayground from "./components/ParallaxCardsPlayground";
+import TileRevealPlayground from "./components/TileRevealPlayground";
 import { MOCK_TUTORIALS } from "./constants";
 import { Tutorial } from "./types";
 import { AnimatePresence, motion } from "framer-motion";
@@ -144,6 +147,9 @@ const App: React.FC = () => {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16"
             >
               {[
+                "tile-reveal",
+                "parallax-cards",
+                "icon-wave",
                 "pixelated-clouds-dither-background",
                 "muse-spark-number-animation",
                 "3d-cube-ascii",
@@ -171,6 +177,7 @@ const App: React.FC = () => {
       <div className="pt-12">
         <ArticleView
           tutorial={selectedTutorial}
+          preview={selectedTutorial.id === "icon-wave" ? <IconWavePlayground /> : selectedTutorial.id === "parallax-cards" ? <ParallaxCardsPlayground /> : selectedTutorial.id === "tile-reveal" ? <TileRevealPlayground /> : undefined}
           onBack={() => {
             setSelectedTutorial(null);
             setActiveId("home");

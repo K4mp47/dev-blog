@@ -1,5 +1,11 @@
 
 import { Tutorial, SidebarItem } from './types';
+import iconWaveSource from './components/IconWave.tsx?raw';
+import iconWaveStyles from './components/IconWave.css?raw';
+import parallaxSource from './components/ParallaxCards.tsx?raw';
+import parallaxStyles from './components/ParallaxCards.css?raw';
+import tileRevealSource from './components/TileReveal.tsx?raw';
+import tileRevealStyles from './components/TileReveal.css?raw';
 
 export const SIDEBAR_STRUCTURE: SidebarItem[] = [
   {
@@ -10,8 +16,16 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
     ]
   },
   {
+    title: 'Parallax',
+    items: [
+      { name: 'Parallax Cards', id: 'parallax-cards' },
+    ]
+  },
+  {
     title: 'Scroll',
     items: [
+      { name: 'Tile Reveal', id: 'tile-reveal' },
+      { name: 'Icon Wave', id: 'icon-wave' },
       { name: 'Stack Card Scrolling Animation', id: 'stack-card-scroll' },
       { name: 'iPhone Animation with Spline', id: 'iphone-spline-animation' },
     ]
@@ -39,6 +53,125 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
 ];
 
 export const MOCK_TUTORIALS: Tutorial[] = [
+  {
+    id: 'icon-wave',
+    title: 'Icon Wave',
+    description: 'A continuous wave of tool icons with scroll-driven horizontal parallax. Tune the motion in the playground.',
+    link: '#implementation',
+    date: 'November 4, 2026',
+    category: 'Scroll',
+    image: '/icon-wave.svg',
+    difficulty: 'Beginner',
+    duration: '10 min',
+    intro: {
+      title: 'How it works',
+      content: 'Tool icons move through a staggered wave while page scrolling shifts the whole row horizontally. The animation pauses outside the viewport. Change the wave duration, height, and scroll travel in the playground.'
+    },
+    setup: {
+      title: 'Use it in your project',
+      items: [
+        { type: 'command', content: 'npm install lucide-react' },
+        { type: 'text', content: 'Copy IconWave.tsx and IconWave.css into the same folder in your React and TypeScript project. Import IconWave and render <IconWave />. Its defaults match the original path-animation demo. The component imports its own CSS.' }
+      ]
+    },
+    implementation: {
+      title: 'Component code',
+      description: 'Only the IconWave animation is extracted from path-animation. Its CSS is scoped to the component and supports light and dark themes.',
+      principles: ['Keep the icon order stable.', 'Batch scroll updates with requestAnimationFrame.', 'Pause offscreen animation and respect reduced motion.', 'Remove observers, listeners, and pending frames on unmount.'],
+      files: [
+        { name: 'IconWave.tsx', language: 'tsx', code: iconWaveSource },
+        { name: 'IconWave.css', language: 'css', code: iconWaveStyles }
+      ]
+    },
+    conclusion: {
+      title: 'Adjust the motion',
+      content: 'Use the playground controls and copy the usage snippet with your chosen settings.',
+      author: 'Alberto'
+    },
+    relatedTutorialIds: ['parallax-cards', 'tile-reveal']
+  },
+  {
+    id: 'tile-reveal',
+    title: 'Tile Reveal',
+    description: 'Scroll through image tiles to reveal a headline. Change the grid and text in the live preview.',
+    link: '#implementation',
+    date: 'November 4, 2026',
+    category: 'Scroll',
+    image: '/tile-reveal.svg',
+    difficulty: 'Intermediate',
+    duration: '15 min',
+    intro: {
+      title: 'How it works',
+      content: 'Image columns enter from alternating sides, assemble around the headline, then enlarge and spread toward the edges. The heading moves up to reveal a description and action button. Scroll back to reverse the sequence. The preview uses Lenis for smooth scrolling.'
+    },
+    setup: {
+      title: 'Use it in your project',
+      items: [
+        { type: 'text', content: 'Copy TileReveal.tsx and TileReveal.css into the same folder in a React and TypeScript project. Pass your image URLs and headline. The component follows page scrolling by default.' },
+        { type: 'text', content: 'For a nested scrolling area, pass its element through scrollRoot. The playground uses the installed Lenis package on that container. Lenis is optional when reusing the component with native page scrolling.' }
+      ]
+    },
+    implementation: {
+      title: 'Component code',
+      description: 'A sticky scene follows scroll progress through column entry, grid zoom and spread, then the final action. Each column moves as one group. The description and action stay hidden and unfocusable until the final section. Reduced-motion settings show the text and action immediately.',
+      principles: [
+        'Read progress from the chosen scroll container.',
+        'Batch scroll updates with requestAnimationFrame.',
+        'Keep the headline as normal readable text.',
+        'Remove listeners, observers, and scheduled frames on unmount.'
+      ],
+      files: [
+        { name: 'TileReveal.tsx', language: 'tsx', code: tileRevealSource },
+        { name: 'TileReveal.css', language: 'css', code: tileRevealStyles }
+      ]
+    },
+    conclusion: {
+      title: 'Add your own images',
+      content: 'Replace the demo images and text, then adjust the grid, tile shape, zoom, spread, and scroll timing. The usage code updates with your settings.',
+      author: 'Alberto'
+    }
+  },
+  {
+    id: 'parallax-cards',
+    title: 'Parallax Cards',
+    description: 'A fixed scene of cards that move with your pointer. Click a card to open it, or change the settings below.',
+    link: '#implementation',
+    date: 'November 4, 2026',
+    category: 'Parallax',
+    image: '/parallax-cards.svg',
+    difficulty: 'Intermediate',
+    duration: '15 min',
+    intro: {
+      title: 'How it works',
+      content: 'Cards sit at different positions and sizes in one fixed scene. Move your pointer to shift the layers. Cards spread out from the center when they appear. Click a card to enlarge it over the scene. Press Escape or click Close to return. Use the controls to add cards or change the motion. The code below is the same code used in the preview.'
+    },
+    setup: {
+      title: 'Use it in your project',
+      items: [
+        { type: 'text', content: 'Copy ParallaxCards.tsx and ParallaxCards.css into the same folder in any React and TypeScript project. No animation package or Tailwind setup is needed.' },
+        { type: 'text', content: 'Pass an items array with unique id, title, and image fields. Description is optional. Replace the demo image paths with your own images, or copy the local SVG artwork from this project. The live usage snippet above includes your current settings.' }
+      ]
+    },
+    implementation: {
+      title: 'Component code',
+      description: 'The component positions each card inside a fixed scene. Pointer movement shifts cards according to their depth. New cards spread out from the center. Clicking enlarges a card over the scene and closing returns it to its position. Reduced-motion settings disable the movement.',
+      principles: [
+        'Stable item IDs preserve card identity when content changes.',
+        'Pointer tilt and corner radius are ordinary component props.',
+        'Pointer leave resets the cards. Preference listeners and dialog animations are cleaned up on unmount.',
+        'The source blocks below always match the running component.'
+      ],
+      files: [
+        { name: 'ParallaxCards.tsx', language: 'tsx', code: parallaxSource },
+        { name: 'ParallaxCards.css', language: 'css', code: parallaxStyles }
+      ]
+    },
+    conclusion: {
+      title: 'Add your own cards',
+      content: 'Add entries to the items array to show more cards. Replace the titles and image paths with your own. Keep the component and CSS together. The scene fits small screens without internal scrolling and respects reduced-motion settings.',
+      author: 'Alberto'
+    }
+  },
   {
     id: 'muse-spark-number-animation',
     title: 'Muse Spark Number Animation',

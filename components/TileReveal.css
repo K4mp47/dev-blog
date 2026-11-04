@@ -1,0 +1,16 @@
+.tile-reveal { position: relative; height: 1560px; background: #f9fafb; color: #111827; }
+.dark .tile-reveal { background: #0a0a0a; color: #f9fafb; }
+.tile-reveal__scene { position: sticky; top: 0; height: 520px; overflow: clip; display: grid; place-items: center; isolation: isolate; }
+.tile-reveal__copy { position: relative; z-index: 3; width: 100%; max-width: 34rem; padding: 24px; text-align: center; text-shadow: 0 0 6px #f9fafb, 0 0 18px #f9fafb; }
+.dark .tile-reveal__copy { text-shadow: 0 0 6px #0a0a0a, 0 0 18px #0a0a0a; }
+.tile-reveal__copy h2 { color: inherit; font-weight: 600; font-size: clamp(28px, 6vw, 56px); line-height: 1.08; letter-spacing: -.045em; margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.tile-reveal__footer { position: absolute; top: calc(100% + 2px); left: 0; width: 100%; padding: 0 24px; text-shadow: none; }
+.tile-reveal__footer p { max-width: 32rem; font-size: 12px; line-height: 1.6; color: #6b7280; margin: 0 auto 18px; }
+.dark .tile-reveal__footer p { color: #9ca3af; }
+.tile-reveal__grid { position: absolute; z-index: 2; display: grid; max-width: none; pointer-events: none; transform-origin: center; will-change: transform; }
+.tile-reveal__column { display: flex; flex-direction: column; align-self: center; will-change: transform; }
+.tile-reveal__tile { display: block; width: 100%; object-fit: cover; border: 1px solid #ffffff14; }
+.tile-reveal__footer a, .tile-reveal__footer button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border: 1px solid #6366f14d; border-radius: 12px; background: #4f46e5; color: #fff; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.tile-reveal__footer a:hover, .tile-reveal__footer button:hover { background: #4338ca; }
+.tile-reveal__footer :focus-visible { outline: 2px solid #818cf8; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .tile-reveal__column { visibility: hidden; will-change: auto; } .tile-reveal__grid { will-change: auto; } }

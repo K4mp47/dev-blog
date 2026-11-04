@@ -346,20 +346,6 @@ const Layout: React.FC<LayoutProps> = ({
           >
             <div className="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-8">
               <div
-                className={`flex items-center gap-1.5 text-[11px] font-medium ${isDark ? "text-gray-500" : "text-[#6b7280]"
-                  }`}
-              >
-                <span>Design system inspired by</span>
-                <a
-                  href="https://maximeheckel.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-indigo-500 hover:underline"
-                >
-                  Maxime Heckel
-                </a>
-              </div>
-              <div
                 className={`text-[11px] font-medium ${isDark ? "text-gray-500" : "text-[#6b7280]"
                   }`}
               >

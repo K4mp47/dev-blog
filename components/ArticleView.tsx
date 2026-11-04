@@ -13,6 +13,7 @@ import "prismjs/components/prism-css";
 
 interface ArticleViewProps {
   tutorial: Tutorial;
+  preview?: React.ReactNode;
   onBack: () => void;
   onSelectTutorial: (id: string) => void;
 }
@@ -220,7 +221,7 @@ const TableOfContents = ({
   );
 };
 
-const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTutorial }) => {
+const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTutorial, preview }) => {
   const sections = [
     { id: "intro", title: tutorial.intro?.title || "Introduction" },
     ...(tutorial.setup ? [{ id: "setup", title: tutorial.setup.title || "Creating the Project" }] : []),
@@ -233,13 +234,13 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
     : MOCK_TUTORIALS.filter(t => t.id !== tutorial.id).slice(0, 2);
 
   return (
-    <div className="relative max-w-sm md:max-w-7xl mx-auto">
-      <TableOfContents sections={sections} />
+    <div className={`relative ${preview ? "w-full max-w-7xl" : "max-w-sm md:max-w-7xl"} mx-auto`}>
+      {!preview && <TableOfContents sections={sections} />}
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="max-w-3xl mx-auto px-4 xl:ml-4 w-full "
+        className={`${preview ? "max-w-5xl" : "max-w-3xl xl:ml-4"} mx-auto px-4 w-full`}
       >
         <button
           onClick={onBack}
@@ -334,7 +335,7 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
         </header>
 
         <section id="intro" className="mb-12 md:mb-20 scroll-mt-24">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 mb-8 md:mb-16 shadow-lg">
+          {preview ?? <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 mb-8 md:mb-16 shadow-lg">
             {tutorial.video ? (
               <video
                 src={tutorial.video}
@@ -353,7 +354,7 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
                 alt="Hero"
               />
             )}
-          </div>
+          </div>}
           <h2 className="text-2xl md:text-[28px] font-bold mb-4 md:mb-6 text-gray-900">
             {tutorial.intro.title || "Introduction"}
           </h2>

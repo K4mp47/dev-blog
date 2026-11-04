@@ -1,0 +1,18 @@
+.parallax-cards { position: relative; width: 100%; height: clamp(440px, 58vw, 620px); overflow: clip; box-sizing: border-box; background: #f3f4f6; }
+.dark .parallax-cards { background: #0a0a0a; }
+.parallax-cards__card { position: absolute; perspective: 1200px; transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0); transition: transform 700ms cubic-bezier(.22, 1, .36, 1), left 500ms ease, top 500ms ease, width 500ms ease, height 500ms ease; }
+.parallax-cards__surface { position: relative; width: 100%; height: 100%; overflow: hidden; background: #111; color: #fff; isolation: isolate; transform: rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg)); transition: transform 700ms cubic-bezier(.22, 1, .36, 1), border-radius 180ms ease-out; box-shadow: 0 12px 32px #0002; border: 1px solid #ffffff12; }
+.parallax-cards__image { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .parallax-cards__card, .parallax-cards__surface { transform: none !important; transition: none; } }
+
+.parallax-cards__select { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.parallax-cards__select:focus-visible { outline: 3px solid #818cf8; outline-offset: -4px; }
+.parallax-cards__dialog { position: fixed; inset: auto; margin: 0; padding: 0; border: 1px solid #818cf8; max-width: none; max-height: none; background: #0d0d0d; color: #fff; overflow: hidden; box-shadow: 0 16px 48px #0003; }
+.parallax-cards__dialog::backdrop { background: transparent; }
+.parallax-cards__detail { position: relative; height: 100%; }
+.parallax-cards__detail > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.parallax-cards__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff40; border-radius: 12px; background: #0a0a0ae6; color: #fff; font: 24px/1 sans-serif; cursor: pointer; opacity: 0; transition: opacity 180ms; }
+.parallax-cards__close:focus-visible { outline: 3px solid #818cf8; outline-offset: 3px; }
+
+.parallax-cards__dialog:hover .parallax-cards__close, .parallax-cards__close:focus-visible { opacity: 1; }
+@media (hover: none) { .parallax-cards__close { opacity: 1; } }
