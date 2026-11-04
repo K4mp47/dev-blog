@@ -29,7 +29,8 @@ assert.match(render({ paused: true }), /data-paused="true"/);
 
 const values = new Map();
 const classes = new Set();
-const section = { getBoundingClientRect: () => ({ top: 100, height: 344 }), classList: {
+let sectionTop = 100;
+const section = { getBoundingClientRect: () => ({ top: sectionTop, height: 344 }), classList: {
   toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); },
   remove(name) { classes.delete(name); },
 } };
@@ -65,9 +66,37 @@ assert(classes.has('is-visible'));
 assert.equal(frames.size, 1);
 listeners.get('scroll')();
 assert.equal(frames.size, 1, 'Scroll events share a frame');
-for (const [id, fn] of frames) { frames.delete(id); fn(); }
+let time = 0;
+function tick(elapsed = 1000 / 60) {
+  time += elapsed;
+  for (const [id, fn] of [...frames]) { frames.delete(id); fn(time); }
+}
+tick();
 const expected = Math.min(520, 1200 * .38) * (.5 - 900 / 1344);
 assert.equal(values.get('--scroll-x'), `${expected}px`);
+assert.equal(frames.size, 0, 'Stationary wave does not keep requesting frames');
+sectionTop = -300;
+listeners.get('scroll')();
+tick();
+const target = Math.min(520, 1200 * .38) * (.5 - 1300 / 1344);
+let current = parseFloat(values.get('--scroll-x'));
+assert(current < expected && current > target, 'Scroll approaches the target without jumping');
+for (let index = 0; index < 100 && frames.size; index++) {
+  const previous = current;
+  tick();
+  current = parseFloat(values.get('--scroll-x'));
+  assert(current <= previous && current >= target, 'Easing never overshoots');
+}
+assert.equal(current, target, 'Wave settles at the correct scroll position');
+assert.equal(frames.size, 0, 'Easing stops after settling');
+sectionTop = 100;
+listeners.get('scroll')();
+tick();
+assert(parseFloat(values.get('--scroll-x')) > target, 'Reverse scroll changes direction smoothly');
+observed([{ isIntersecting: false }]);
+assert.equal(frames.size, 0, 'Offscreen wave cancels easing');
+observed([{ isIntersecting: true }]);
+tick();
 preference.matches = true;
 preferenceListener();
 assert.equal(values.get('--scroll-x'), '0px');

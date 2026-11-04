@@ -90,14 +90,26 @@ export default function IconWave({ duration = 5.28, amplitude = 26, scrollTravel
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isVisible = false;
     let frameId = 0;
+    let position: number | undefined;
+    let previousTime: number | undefined;
 
-    const updatePosition = () => {
+    const updatePosition = (time: number) => {
       frameId = 0;
+      if (!isVisible || reduceMotion.matches || paused) return;
       const rect = section.getBoundingClientRect();
       const distance = Math.max(1, window.innerHeight + rect.height);
       const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / distance));
       const horizontalShift = Math.min(travel, window.innerWidth * 0.38) * (0.5 - progress);
-      track.style.setProperty('--scroll-x', `${horizontalShift}px`);
+      const elapsed = previousTime === undefined ? 1000 / 60 : Math.max(0, time - previousTime);
+      previousTime = time;
+      position = position === undefined ? horizontalShift : position + (horizontalShift - position) * (1 - Math.exp(-elapsed / 100));
+      if (Math.abs(horizontalShift - position) < 0.1) {
+        position = horizontalShift;
+        previousTime = undefined;
+      } else {
+        frameId = window.requestAnimationFrame(updatePosition);
+      }
+      track.style.setProperty('--scroll-x', `${position}px`);
     };
     const schedulePositionUpdate = () => {
       if (!isVisible || frameId || reduceMotion.matches || paused) return;
@@ -106,13 +118,22 @@ export default function IconWave({ duration = 5.28, amplitude = 26, scrollTravel
     const motionChanged = () => {
       if (frameId) window.cancelAnimationFrame(frameId);
       frameId = 0;
-      if (reduceMotion.matches) track.style.setProperty('--scroll-x', '0px');
+      previousTime = undefined;
+      if (reduceMotion.matches) {
+        position = undefined;
+        track.style.setProperty('--scroll-x', '0px');
+      }
       else schedulePositionUpdate();
     };
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
       section.classList.toggle('is-visible', isVisible);
       if (isVisible) schedulePositionUpdate();
+      else {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        previousTime = undefined;
+      }
     }, { rootMargin: '160px 0px' });
 
     visibilityObserver.observe(section);

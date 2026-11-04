@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { SIDEBAR_STRUCTURE } from "../constants";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import MagnetLines from "./MagnetLines";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -288,10 +289,22 @@ const Layout: React.FC<LayoutProps> = ({
 
       {/* Global Sticky Footer (Sits behind everything else) */}
       <footer
-        className={`md:h-[600px] sticky bottom-0 z-10 pt-8 transition-colors duration-300 flex flex-col justify-end ${isDark ? "bg-[#0f0f0f]" : "bg-[#f4f4f7]"
+        className={`md:h-[600px] sticky bottom-0 z-10 isolate overflow-hidden pt-8 transition-colors duration-300 flex flex-col justify-end ${isDark ? "bg-[#0f0f0f]" : "bg-[#f4f4f7]"
           }`}
       >
-        <div className="max-w-7xl mx-auto w-full px-6 lg:px-16 pb-12">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none opacity-[0.55] motion-reduce:hidden">
+          <MagnetLines
+            lineColor={isDark ? "#818cf8" : "#6366f1"}
+            spacing={36}
+            lineWidth={1.5}
+            lineHeight={18}
+            edgeFade={0.6}
+            clickPulse={false}
+            intro={false}
+          />
+          <div className={`absolute inset-0 ${isDark ? "bg-gradient-to-b from-transparent to-[#0f0f0f]" : "bg-gradient-to-b from-transparent to-[#f4f4f7]"}`} />
+        </div>
+        <div className="relative max-w-7xl mx-auto w-full px-6 lg:px-16 pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
             {/* Inspiration Credit */}
             <div className="space-y-5 max-w-md">
@@ -301,13 +314,13 @@ const Layout: React.FC<LayoutProps> = ({
               >
                 Thanks to Olivier Larose for the inspiration.
               </h2>
-              <p className={`text-sm leading-relaxed ${isDark ? "text-gray-500" : "text-[#6b7280]"}`}>
+              <p className={`text-sm leading-relaxed ${isDark ? "text-gray-300" : "text-gray-600"}`}>
                 This collection was inspired by his original{" "}
                 <a
                   href="https://blog.olivierlarose.com/courses/web-animation-course"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-indigo-500 hover:underline"
+                  className={`font-semibold hover:underline ${isDark ? "text-indigo-300" : "text-indigo-700"}`}
                 >
                   Web Animation Course
                 </a>
@@ -324,15 +337,9 @@ const Layout: React.FC<LayoutProps> = ({
                 >
                   <li
                     className="hover:text-indigo-500 cursor-pointer transition-colors"
-                    onClick={() => onSelect("home")}
-                  >
-                    Tutorials
-                  </li>
-                  <li
-                    className="hover:text-indigo-500 cursor-pointer transition-colors"
                     onClick={() => onSelect("gallery")}
                   >
-                    Demos
+                    Gallery
                   </li>
                 </ul>
               </div>
@@ -346,7 +353,7 @@ const Layout: React.FC<LayoutProps> = ({
           >
             <div className="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-8">
               <div
-                className={`text-[11px] font-medium ${isDark ? "text-gray-500" : "text-[#6b7280]"
+                className={`text-[11px] font-medium ${isDark ? "text-gray-300" : "text-gray-600"
                   }`}
               >
                 Copyright 2025 © Alberto Campagnolo
