@@ -244,10 +244,10 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
       >
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-gray-500 hover:text-indigo-500 transition-colors mb-6 md:mb-8 text-[13px] font-medium group"
+          className="inline-flex items-center gap-2 text-gray-500 hover:text-indigo-500 transition-colors mb-6 md:mb-8 text-[13px] leading-none font-medium group"
         >
           <svg
-            className="w-4 h-4 transition-transform group-hover:-translate-x-1"
+            className="block w-4 h-4 shrink-0 -translate-y-px transition-transform group-hover:-translate-x-1"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -259,7 +259,7 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
               d="M15 19l-7-7 7-7"
             />
           </svg>
-          Tutorials
+          <span>Tutorials</span>
         </button>
 
         <header className="mb-8 md:mb-12">
@@ -355,12 +355,14 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
               />
             )}
           </div>}
+          {tutorial.id !== "ascii-hero-animation" && <>
           <h2 className="text-2xl md:text-[28px] font-bold mb-4 md:mb-6 text-gray-900">
             {tutorial.intro.title || "Introduction"}
           </h2>
           <p className="text-gray-800 dark:text-gray-500 leading-[1.7] text-[15px] md:text-[16px] mb-6">
             {tutorial.intro.content}
           </p>
+          </>}
         </section>
 
         {tutorial.setup && (

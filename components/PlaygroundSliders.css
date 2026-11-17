@@ -1,0 +1,108 @@
+:is(.tile-playground, .parallax-playground) input[type="range"] {
+  --slider-accent: #6366f1;
+  --slider-track: #d1d5db;
+  --slider-thumb: #ffffff;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  --slider-fill: 0%;
+  background-image: none;
+  cursor: pointer;
+}
+.dark :is(.tile-playground, .parallax-playground) input[type="range"] {
+  --slider-accent: #818cf8;
+  --slider-track: #30303b;
+  --slider-thumb: #1e1e2a;
+}
+:is(.tile-playground, .parallax-playground) input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--slider-accent) 0% var(--slider-fill), var(--slider-track) var(--slider-fill) 100%);
+}
+:is(.tile-playground, .parallax-playground) input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--slider-accent) 0% var(--slider-fill), var(--slider-track) var(--slider-fill) 100%);
+}
+:is(.tile-playground, .parallax-playground) input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border: 3px solid var(--slider-accent);
+  border-radius: 50%;
+  background: var(--slider-thumb);
+  box-shadow: 0 1px 4px #0003;
+}
+:is(.tile-playground, .parallax-playground) input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--slider-accent);
+  border-radius: 50%;
+  background: var(--slider-thumb);
+  box-shadow: 0 1px 4px #0003;
+}
+:is(.tile-playground, .parallax-playground) input[type="range"]:focus-visible {
+  outline: 2px solid var(--slider-accent);
+  outline-offset: 3px;
+}
+:is(.tile-playground, .parallax-playground) input[type="range"]:active {
+  cursor: grabbing;
+}
+:is(.tile-playground__controls, .parallax-playground__controls) label > span {
+  align-items: center;
+  min-height: 26px;
+  margin-bottom: 0;
+}
+:is(.tile-playground__controls, .parallax-playground__controls) output {
+  flex-shrink: 0;
+  min-width: 40px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #6366f110;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+@media (forced-colors: active) {
+  :is(.tile-playground, .parallax-playground) input[type="range"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: none;
+  }
+}
+
+:is(.tile-playground__controls, .parallax-playground__controls) > label:has(input[type="range"]) {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+.dark :is(.tile-playground__controls, .parallax-playground__controls) > label:has(input[type="range"]) {
+  border-color: #ffffff14;
+  background: #141414;
+}
+:is(.tile-playground__controls, .parallax-playground__controls) > label:focus-within {
+  border-color: #818cf8;
+}
+:is(.tile-playground__controls, .parallax-playground__controls) label > .playground-slider__bounds {
+  min-height: 0;
+  color: #6b7280;
+  font: 10px/1.4 monospace;
+}
+.dark :is(.tile-playground__controls, .parallax-playground__controls) label > .playground-slider__bounds {
+  color: #9ca3af;
+}
+:is(.tile-playground__controls, .parallax-playground__controls) output {
+  border: 1px solid #6366f126;
+  font-weight: 600;
+}

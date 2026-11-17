@@ -6,6 +6,7 @@ import Gallery from "./components/Gallery";
 import IconWavePlayground from "./components/IconWavePlayground";
 import ParallaxCardsPlayground from "./components/ParallaxCardsPlayground";
 import TileRevealPlayground from "./components/TileRevealPlayground";
+import { AsciiHeroPlayground } from "./components/AsciiHeroPlayground";
 import { MOCK_TUTORIALS } from "./constants";
 import { Tutorial } from "./types";
 import { AnimatePresence, motion } from "framer-motion";
@@ -150,6 +151,7 @@ const App: React.FC = () => {
                 "tile-reveal",
                 "parallax-cards",
                 "icon-wave",
+                "ascii-hero-animation",
                 "pixelated-clouds-dither-background",
                 "muse-spark-number-animation",
                 "3d-cube-ascii",
@@ -177,7 +179,7 @@ const App: React.FC = () => {
       <div className="pt-12">
         <ArticleView
           tutorial={selectedTutorial}
-          preview={selectedTutorial.id === "icon-wave" ? <IconWavePlayground /> : selectedTutorial.id === "parallax-cards" ? <ParallaxCardsPlayground /> : selectedTutorial.id === "tile-reveal" ? <TileRevealPlayground /> : undefined}
+          preview={selectedTutorial.id === "ascii-hero-animation" ? <AsciiHeroPlayground /> : selectedTutorial.id === "icon-wave" ? <IconWavePlayground /> : selectedTutorial.id === "parallax-cards" ? <ParallaxCardsPlayground /> : selectedTutorial.id === "tile-reveal" ? <TileRevealPlayground /> : undefined}
           onBack={() => {
             setSelectedTutorial(null);
             setActiveId("home");

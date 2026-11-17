@@ -6,6 +6,9 @@ import parallaxSource from './components/ParallaxCards.tsx?raw';
 import parallaxStyles from './components/ParallaxCards.css?raw';
 import tileRevealSource from './components/TileReveal.tsx?raw';
 import tileRevealStyles from './components/TileReveal.css?raw';
+import asciiHeroSource from './components/AsciiHero.tsx?raw';
+import asciiHeroStyles from './components/AsciiHero.module.css?raw';
+import asciiUtilities from './components/ascii.ts?raw';
 
 export const SIDEBAR_STRUCTURE: SidebarItem[] = [
   {
@@ -33,6 +36,7 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
   {
     title: 'Typography',
     items: [
+      { name: 'ASCII Hero Animation', id: 'ascii-hero-animation' },
       { name: 'Muse Spark Number Animation', id: 'muse-spark-number-animation' },
     ]
   },
@@ -171,6 +175,62 @@ export const MOCK_TUTORIALS: Tutorial[] = [
       content: 'Add entries to the items array to show more cards. Replace the titles and image paths with your own. Keep the component and CSS together. The scene fits small screens without internal scrolling and respects reduced-motion settings.',
       author: 'Alberto'
     }
+  },
+  {
+    id: 'ascii-hero-animation',
+    title: 'ASCII Hero Animation',
+    description: 'Turn text into animated ASCII lettering with colorful grid-moving fragments using React and Canvas.',
+    link: '/ascii-hero-source.zip',
+    date: 'November 17, 2026',
+    category: 'Typography',
+    image: '/ascii-hero-preview.png',
+    difficulty: 'Intermediate',
+    duration: 'Medium',
+    intro: {
+      title: 'Text built from characters',
+      content: 'Rasterize a wordmark into a grid of ASCII characters, then animate a few bright fragments around the purple lettering. Text and subtitle are component props, so the same animation can introduce any project.'
+    },
+    setup: {
+      items: [
+        { type: 'text', content: 'Use an existing React and TypeScript project with CSS Modules support, such as Vite or Next.js. No animation dependencies are required.' },
+        { type: 'text', content: 'Copy the three component files below into your components directory. View Source downloads the original standalone Next.js project, including its tests.' }
+      ]
+    },
+    implementation: {
+      title: 'Building the ASCII hero',
+      description: 'Canvas measures and rasterizes the supplied text. Cell coverage selects each ASCII glyph, while deterministic movement schedules send a few characters around the same grid on a seamless 96-second loop.',
+      principles: [
+        'Sample text coverage on a 9 × 18 pixel grid.',
+        'Use deterministic schedules to keep at most three characters moving at once.',
+        'Scale the canvas for its container and device pixel ratio.',
+        'Respect reduced motion and pause animation when hidden or offscreen.',
+        'Keep an accessible text heading alongside the decorative canvas.'
+      ],
+      files: [
+        { name: 'components/AsciiHero.tsx', language: 'tsx', code: asciiHeroSource },
+        { name: 'components/AsciiHero.module.css', language: 'css', code: asciiHeroStyles },
+        { name: 'components/ascii.ts', language: 'typescript', code: asciiUtilities },
+        {
+          name: 'App.tsx',
+          language: 'tsx',
+          code: `import { AsciiHero } from './components/AsciiHero';
+
+export default function App() {
+  return (
+    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#19043b' }}>
+      <AsciiHero text="K4mp47" subtitle="A New Animated Component" />
+    </main>
+  );
+}`
+        }
+      ]
+    },
+    conclusion: {
+      title: 'A reusable animated wordmark',
+      content: 'Change the text and subtitle to reuse the hero. The component handles resizing, motion preferences, visibility, and observer cleanup without an animation library.',
+      author: 'Alberto'
+    },
+    relatedTutorialIds: ['muse-spark-number-animation', '3d-cube-ascii']
   },
   {
     id: 'muse-spark-number-animation',

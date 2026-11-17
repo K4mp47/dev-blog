@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import Prism from 'prismjs';
@@ -81,7 +82,7 @@ export default function TileRevealPlayground() {
       <div className="tile-playground__settings">
         <div className="tile-playground__heading"><h3>Settings</h3><div><button type="button" onClick={replay}>Replay</button><button type="button" onClick={() => { setOptions(TILE_REVEAL_DEFAULTS); setHeadline(initialHeadline); setDescription(initialDescription); setActionLabel(initialActionLabel); setUsageStatus('Copy usage'); replay(); }}>Reset</button></div></div>
         <div className="tile-playground__controls">
-          {controls.map(control => <label key={control.key} htmlFor={`tile-${control.key}`}><span>{control.label}<output>{options[control.key]}</output></span><input id={`tile-${control.key}`} type="range" min={control.min} max={control.max} step={control.step} value={options[control.key]} onChange={event => { setOptions(current => ({ ...current, [control.key]: event.target.valueAsNumber })); setUsageStatus('Copy usage'); }} /></label>)}
+          {controls.map(control => <label key={control.key} htmlFor={`tile-${control.key}`}><span>{control.label}<output>{options[control.key]}</output></span><input id={`tile-${control.key}`} type="range" style={{ "--slider-fill": `${(options[control.key] - control.min) / (control.max - control.min) * 100}%` } as CSSProperties} min={control.min} max={control.max} step={control.step} value={options[control.key]} onChange={event => { setOptions(current => ({ ...current, [control.key]: event.target.valueAsNumber })); setUsageStatus('Copy usage'); }} /><span className="playground-slider__bounds" aria-hidden="true"><span>{control.min}</span><span>{control.max}</span></span></label>)}
           <label htmlFor="tile-direction"><span>Direction</span><select id="tile-direction" value={options.direction} onChange={event => { const direction = event.target.value; if (direction === 'alternate' || direction === 'up' || direction === 'down') setOptions(current => ({ ...current, direction })); setUsageStatus('Copy usage'); }}><option value="alternate">Alternate</option><option value="up">Up</option><option value="down">Down</option></select></label>
           <label className="tile-playground__toggle" htmlFor="tile-grayscale"><span>Grayscale</span><input id="tile-grayscale" type="checkbox" checked={options.grayscale} onChange={event => { const grayscale = event.target.checked; setOptions(current => ({ ...current, grayscale })); setUsageStatus('Copy usage'); }} /></label>
         </div>

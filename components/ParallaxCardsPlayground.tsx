@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useMemo, useState } from 'react';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-javascript';
@@ -67,8 +68,8 @@ export default function ParallaxCardsPlayground() {
       <div className="parallax-playground__settings">
         <div className="parallax-playground__settings-heading"><h3>Settings</h3><button type="button" onClick={() => { setOptions(defaults); setCardCount(defaultCount); setFirstTitle(sampleItems[0].title); setCopyStatus('Copy usage'); }}>Reset</button></div>
         <div className="parallax-playground__controls">
-          <label htmlFor="parallax-count"><span>Card count<output>{cardCount}</output></span><input id="parallax-count" type="range" min={1} max={sampleItems.length} step={1} value={cardCount} onChange={event => { setCardCount(event.target.valueAsNumber); setCopyStatus('Copy usage'); }} /></label>
-          {controls.map(control => <label key={control.key} htmlFor={`parallax-${control.key}`}><span>{control.label}<output>{options[control.key]}{control.unit}</output></span><input id={`parallax-${control.key}`} type="range" min={control.min} max={control.max} value={options[control.key]} onChange={event => { setOptions(current => ({ ...current, [control.key]: event.target.valueAsNumber })); setCopyStatus('Copy usage'); }} /></label>)}
+          <label htmlFor="parallax-count"><span>Card count<output>{cardCount}</output></span><input id="parallax-count" type="range" style={{ "--slider-fill": `${(cardCount - 1) / (sampleItems.length - 1) * 100}%` } as CSSProperties} min={1} max={sampleItems.length} step={1} value={cardCount} onChange={event => { setCardCount(event.target.valueAsNumber); setCopyStatus('Copy usage'); }} /><span className="playground-slider__bounds" aria-hidden="true"><span>1</span><span>{sampleItems.length}</span></span></label>
+          {controls.map(control => <label key={control.key} htmlFor={`parallax-${control.key}`}><span>{control.label}<output>{options[control.key]}{control.unit}</output></span><input id={`parallax-${control.key}`} type="range" style={{ "--slider-fill": `${(options[control.key] - control.min) / (control.max - control.min) * 100}%` } as CSSProperties} min={control.min} max={control.max} value={options[control.key]} onChange={event => { setOptions(current => ({ ...current, [control.key]: event.target.valueAsNumber })); setCopyStatus('Copy usage'); }} /><span className="playground-slider__bounds" aria-hidden="true"><span>{control.min}{control.unit}</span><span>{control.max}{control.unit}</span></span></label>)}
         </div>
         <label className="parallax-playground__title" htmlFor="parallax-title">First card title<input id="parallax-title" maxLength={60} value={firstTitle} onChange={event => { setFirstTitle(event.target.value); setCopyStatus('Copy usage'); }} /></label>
       </div>
