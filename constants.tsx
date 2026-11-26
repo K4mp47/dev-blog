@@ -1,5 +1,7 @@
 
 import { Tutorial, SidebarItem } from './types';
+import loaderSource from './components/Loader.tsx?raw';
+import loaderStyles from './components/loader.css?raw';
 import iconWaveSource from './components/IconWave.tsx?raw';
 import iconWaveStyles from './components/IconWave.css?raw';
 import parallaxSource from './components/ParallaxCards.tsx?raw';
@@ -18,6 +20,7 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
       { name: 'Gallery', id: 'gallery' },
     ]
   },
+  { title: 'Loaders', items: [{ name: 'Loader', id: 'loader' }] },
   {
     title: 'Parallax',
     items: [
@@ -58,6 +61,15 @@ export const SIDEBAR_STRUCTURE: SidebarItem[] = [
 
 export const MOCK_TUTORIALS: Tutorial[] = [
   {
+    id: 'loader', title: 'Animated Loader',
+    description: 'A tracing SVG loader with custom colors and shapes. Adjust it in the playground.',
+    link: '#implementation', date: 'November 26, 2026', category: 'Loaders', image: '/loader.svg', video: '/loader.mp4', difficulty: 'Beginner', duration: '5 min',
+    intro: { title: 'How it works', content: 'A moving dashed stroke traces an SVG shape. Use the default lightning bolt or provide your own SVG shapes, size, color, gradient, viewBox, and accessible label.' },
+    setup: { title: 'Use it in your project', items: [{ type: 'text', content: 'Copy Loader.tsx and loader.css into the same folder in your React and TypeScript project. Import the named Loader export and render <Loader />.' }] },
+    implementation: { title: 'Component code', description: 'The loader uses CSS animation and supports reduced-motion preferences without additional dependencies.', principles: ['Provide a status label for assistive technology.', 'Use unique gradient IDs for multiple loaders.', 'Respect reduced-motion preferences.'], files: [{ name: 'Loader.tsx', language: 'tsx', code: loaderSource }, { name: 'loader.css', language: 'css', code: loaderStyles }] },
+    conclusion: { title: 'Make it your own', content: 'Change the settings in the playground or pass SVG shapes as children to trace a different icon.', author: 'Alberto' }
+  },
+  {
     id: 'icon-wave',
     title: 'Icon Wave',
     description: 'A continuous wave of tool icons with scroll-driven horizontal parallax. Tune the motion in the playground.',
@@ -65,6 +77,7 @@ export const MOCK_TUTORIALS: Tutorial[] = [
     date: 'November 4, 2026',
     category: 'Scroll',
     image: '/icon-wave.svg',
+    video: '/icon-wave.mp4',
     difficulty: 'Beginner',
     duration: '10 min',
     intro: {
@@ -102,6 +115,7 @@ export const MOCK_TUTORIALS: Tutorial[] = [
     date: 'November 4, 2026',
     category: 'Scroll',
     image: '/tile-reveal.svg',
+    video: '/tile-reveal.mp4',
     difficulty: 'Intermediate',
     duration: '15 min',
     intro: {
@@ -193,7 +207,7 @@ export const MOCK_TUTORIALS: Tutorial[] = [
     setup: {
       items: [
         { type: 'text', content: 'Use an existing React and TypeScript project with CSS Modules support, such as Vite or Next.js. No animation dependencies are required.' },
-        { type: 'text', content: 'Copy the three component files below into your components directory. View Source downloads the original standalone Next.js project, including its tests.' }
+        { type: 'text', content: 'Copy the three component files below into your components directory.' }
       ]
     },
     implementation: {
@@ -435,6 +449,7 @@ export default function App() {
     date: 'January 12, 2026',
     category: '3D',
     image: '/flow.png',
+    video: '/liquid-background.mp4',
     difficulty: 'Advanced',
     duration: 'Long',
     intro: {
@@ -765,7 +780,7 @@ export default HomePage;`
     description: 'How to make a Stack Card Scrolling Animation using Tailwind CSS, Framer Motion.',
     link: 'https://github.com/K4mp47/stack-card',
     date: 'January 9, 2026',
-    category: 'SCROLL',
+    category: 'Scroll',
     image: '/image.png',
     difficulty: 'Beginner',
     duration: 'Short',
@@ -881,6 +896,7 @@ export default function Home() {
     date: 'January 11, 2026',
     category: '3D',
     image: '/cube.png',
+    video: '/cube-centered.mp4',
     difficulty: 'Advanced',
     duration: 'Long',
     intro: {
@@ -1043,6 +1059,7 @@ export default function Home() {
     date: 'January 12, 2026',
     category: '3D',
     image: '/steel.png',
+    video: '/liquid-steel.mp4',
     difficulty: 'Advanced',
     duration: 'Long',
     intro: {
@@ -1417,8 +1434,9 @@ export default function Home() {
     description: 'Interactive iPhone animation effect using Spline 3D models within a Next.js application.',
     link: 'https://github.com/k4mp47/iphone-animation',
     date: 'January 18, 2026',
-    category: 'SCROLL',
+    category: 'Scroll',
     image: '/iphone.png',
+    video: '/iphone-animation.mp4',
     difficulty: 'Intermediate',
     duration: 'Medium',
     intro: {

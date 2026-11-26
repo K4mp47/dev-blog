@@ -305,33 +305,6 @@ const ArticleView: React.FC<ArticleViewProps> = ({ tutorial, onBack, onSelectTut
           <p className="text-[15px] md:text-[17px] text-gray-600 dark:text-gray-500 leading-relaxed mb-6 md:mb-8">
             {tutorial.description || `How to make a ${tutorial.title} using Framer Motion and React`}
           </p>
-          <motion.a
-            href={tutorial.link}
-            className="relative px-4 py-2 rounded-xl text-sm font-medium hover:bg-indigo-500/10 bg-transparent text-indigo-400 inline-flex items-center gap-1"
-            initial="rest"
-            whileHover="hover"
-            animate="rest"
-          >
-            View Source
-            <motion.svg
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              style={{ rotateZ: -45 }}
-              variants={{
-                rest: { opacity: 1, x: -1, y: 1 },
-                hover: { opacity: 1, x: 1, y: -1 },
-              }}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M14 5l7 7m0 0l-7 7m7-7H3"
-              />
-            </motion.svg>
-          </motion.a>
         </header>
 
         <section id="intro" className="mb-12 md:mb-20 scroll-mt-24">

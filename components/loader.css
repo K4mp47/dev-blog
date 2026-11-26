@@ -1,0 +1,29 @@
+.loader {
+  display: inline-flex;
+}
+
+.loader svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.loader-shapes > * {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 17 83;
+  animation: loader-trace 1.5s linear infinite;
+}
+
+@keyframes loader-trace {
+  to { stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-shapes > * {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
